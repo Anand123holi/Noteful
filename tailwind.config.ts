@@ -63,27 +63,37 @@ export default {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      backgroundColor: {
+        "note-yellow": "hsl(var(--note-yellow))",
+        "note-pink": "hsl(var(--note-pink))",
+        "note-blue": "hsl(var(--note-blue))",
+        "note-green": "hsl(var(--note-green))",
+        "note-purple": "hsl(var(--note-purple))",
+        "note-orange": "hsl(var(--note-orange))",
+      },
       keyframes: {
         "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
+        "float-in": {
+          "0%": { opacity: "0", transform: "translateY(20px) scale(0.95)" },
+          "100%": { opacity: "1", transform: "translateY(0) scale(1)" },
+        },
+        "wiggle": {
+          "0%, 100%": { transform: "rotate(-1deg)" },
+          "50%": { transform: "rotate(1deg)" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "float-in": "float-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "wiggle": "wiggle 0.3s ease-in-out",
       },
     },
   },
